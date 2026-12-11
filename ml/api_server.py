@@ -25,53 +25,53 @@ FEATURES = [
 LOCATIONS = {
     1: {
         "name": "Jakarta Timur",
-        "latitude": -6.221441,
-        "longitude": 106.931435,
+        "latitude": -6.199997,
+        "longitude": 106.899994,
     },
     2: {
         "name": "Kepulauan Seribu",
-        "latitude": -5.7996483,
-        "longitude": 106.47254,
+        "latitude": -5.7986665,
+        "longitude": 106.4990656,
     },
     3: {
         "name": "Bekasi",
-        "latitude": -6.0808434,
-        "longitude": 107.05342,
+        "latitude": -6.002,
+        "longitude": 107.002,
     },
     4: {
         "name": "Bogor",
-        "latitude": -6.5729346,
-        "longitude": 106.47356,
+        "latitude": -6.5999985,
+        "longitude": 106.5,
     },
     5: {
         "name": "Sukabumi",
-        "latitude": -6.6432333,
-        "longitude": 106.78992,
+        "latitude": -6.656,
+        "longitude": 106.844,
     },
     6: {
         "name": "Tangerang",
-        "latitude": -6.0808434,
-        "longitude": 106.45242,
+        "latitude": -6.0606,
+        "longitude": 106.4242,
     },
     7: {
         "name": "Banten Utara",
-        "latitude": -5.7293496,
-        "longitude": 106.60848,
+        "latitude": -5.745,
+        "longitude": 106.613,
     },
     8: {
         "name": "Bekasi Timur",
-        "latitude": -6.2917395,
-        "longitude": 107.17155,
+        "latitude": -6.319,
+        "longitude": 107.163,
     },
     9: {
         "name": "Karawang",
-        "latitude": -6.4323373,
-        "longitude": 106.974014,
+        "latitude": -6.402,
+        "longitude": 106.97,
     },
     10: {
         "name": "Purwakarta",
-        "latitude": -6.2917395,
-        "longitude": 107.39749,
+        "latitude": -6.2999954,
+        "longitude": 107.399994,
     },
 }
 

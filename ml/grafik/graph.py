@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +18,8 @@ XGBOOST_FILE = PREDICTION_DIR / "xgboost_lag12_no2_80_20_predictions.csv"
 LOCATION_ID = None
 DETAIL_DAYS = 7
 SAVE_OVERVIEW = False
-DPI = 220
+DPI = 300
+
 
 # MEMBACA DATA
 def read_prediction_csv(file_path, prediction_column):
@@ -110,7 +112,7 @@ def load_comparison_data():
 
 # FUNGSI UNTUK MEMBUAT GRAFIK YANG LEBIH JELAS
 def draw_three_lines(ax, data, title, date_format="%d %b"):
-    """Gambar tiga garis dengan label, grid, dan sumbu waktu yang mudah dibaca."""
+    """Gambar tiga garis dengan tulisan besar dan legend di luar grafik."""
     data = data.sort_values("time")
 
     ax.plot(
@@ -118,7 +120,7 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
         data["actual"],
         label="Aktual",
         color="#222222",
-        linewidth=1.8,
+        linewidth=3.0,
         alpha=0.95,
     )
     ax.plot(
@@ -126,27 +128,86 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
         data["svr_prediction"],
         label="Prediksi SVR terbaik",
         color="#007f7b",
-        linewidth=1.5,
-        alpha=0.9,
+        linewidth=2.8,
+        alpha=0.95,
     )
     ax.plot(
         data["time"],
         data["xgboost_prediction"],
         label="Prediksi XGBoost terbaik",
         color="#d97706",
-        linewidth=1.4,
-        alpha=0.9,
+        linewidth=2.8,
+        alpha=0.95,
     )
 
-    ax.set_title(title, fontsize=13, fontweight="bold", pad=12)
-    ax.set_xlabel("Waktu pengamatan", fontsize=10)
-    ax.set_ylabel("Konsentrasi NO₂", fontsize=10)
-    ax.grid(True, linestyle="--", linewidth=0.6, alpha=0.3)
-    ax.legend(loc="upper right", frameon=True, fontsize=9)
-    ax.tick_params(axis="both", labelsize=9)
+    # Judul di bagian atas sebelah kiri
+    fig = ax.figure
 
-    # Kurangi jumlah label tanggal supaya tidak bertumpuk.
-    ax.xaxis.set_major_formatter(mdates.DateFormatter(date_format))
+    fig.text(
+        0.045,
+        0.96,
+        title,
+        fontsize=27,
+        fontweight="bold",
+        ha="left",
+        va="top",
+    )
+
+    # Legend di luar grafik, sebelah kanan judul
+    handles, labels = ax.get_legend_handles_labels()
+
+    fig.legend(
+        handles,
+        labels,
+        loc="upper right",
+        bbox_to_anchor=(0.97, 0.965),
+        frameon=True,
+        fontsize=19,
+        framealpha=0.95,
+        borderpad=1.2,
+        labelspacing=1.0,
+        handlelength=2.8,
+        edgecolor="#cccccc",
+    )
+
+    # Label sumbu X
+    ax.set_xlabel(
+        "Waktu pengamatan",
+        fontsize=32,
+        fontweight="bold",
+        labelpad=18,
+    )
+
+    # Label sumbu Y
+    ax.set_ylabel(
+        "Konsentrasi NO₂",
+        fontsize=32,
+        fontweight="bold",
+        labelpad=18,
+    )
+
+    # Grid
+    ax.grid(
+        True,
+        linestyle="--",
+        linewidth=0.9,
+        alpha=0.3,
+    )
+
+    # Angka pada sumbu X dan Y
+    ax.tick_params(
+        axis="both",
+        labelsize=30,
+        width=2,
+        length=10,
+        pad=12,
+    )
+
+    # Format tanggal
+    ax.xaxis.set_major_formatter(
+        mdates.DateFormatter(date_format)
+    )
+
     ax.margins(x=0.01)
 
 
@@ -163,7 +224,8 @@ def save_per_location_graphs(data):
         location_label = str(int(location_id))
 
         # 1. Grafik seluruh periode testing untuk satu lokasi.
-        fig, ax = plt.subplots(figsize=(16, 7))
+        fig, ax = plt.subplots(figsize=(28, 13))
+
         draw_three_lines(
             ax,
             location_data,
@@ -173,10 +235,19 @@ def save_per_location_graphs(data):
             ),
             date_format="%b %Y",
         )
-        fig.tight_layout()
+
+        # Sisakan ruang untuk judul dan legend di bagian atas
+        fig.tight_layout(rect=[0.04, 0.04, 0.98, 0.78])
 
         full_path = OUTPUT_DIR / f"grafik_lokasi_{location_label}_full.png"
-        fig.savefig(full_path, dpi=DPI, bbox_inches="tight")
+
+        fig.savefig(
+            full_path,
+            dpi=DPI,
+            bbox_inches="tight",
+            pad_inches=0.4,
+        )
+
         plt.close(fig)
 
         # 2. Grafik detail beberapa hari terakhir agar pola garis lebih terlihat.
@@ -184,7 +255,8 @@ def save_per_location_graphs(data):
         start_time = last_time - pd.Timedelta(days=DETAIL_DAYS)
         detail = location_data[location_data["time"] >= start_time]
 
-        fig, ax = plt.subplots(figsize=(16, 7))
+        fig, ax = plt.subplots(figsize=(28, 13))
+
         draw_three_lines(
             ax,
             detail,
@@ -194,13 +266,34 @@ def save_per_location_graphs(data):
             ),
             date_format="%d %b\n%H:%M",
         )
+
         # Pada grafik detail, tampilkan label waktu lebih sering.
-        ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=5, maxticks=10))
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n%H:%M"))
-        fig.tight_layout()
+        ax.xaxis.set_major_locator(
+            mdates.AutoDateLocator(minticks=5, maxticks=10)
+        )
+
+        ax.xaxis.set_major_formatter(
+            mdates.DateFormatter("%d %b\n%H:%M")
+        )
+
+        # Ukuran tulisan tanggal dan jam pada grafik detail
+        ax.tick_params(
+            axis="x",
+            labelsize=30,
+            pad=12,
+        )
+
+        fig.tight_layout(rect=[0.04, 0.04, 0.98, 0.78])
 
         detail_path = OUTPUT_DIR / f"grafik_lokasi_{location_label}_detail_{DETAIL_DAYS}_hari.png"
-        fig.savefig(detail_path, dpi=DPI, bbox_inches="tight")
+
+        fig.savefig(
+            detail_path,
+            dpi=DPI,
+            bbox_inches="tight",
+            pad_inches=0.4,
+        )
+
         plt.close(fig)
 
         print(f"Lokasi {location_label}:")
