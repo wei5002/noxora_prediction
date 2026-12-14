@@ -164,7 +164,7 @@ def create_location_graphs(df):
 
         location_name = LOCATION_NAMES[location_id]
 
-        fig, ax = plt.subplots(figsize=(24, 11))
+        fig, ax = plt.subplots(figsize=(30, 14))
 
         ax.plot(
             data[TIME_COL],
@@ -201,9 +201,9 @@ def create_location_graphs(df):
 
         fig.text(
             0.045,
-            0.96,
+            0.965,
             title,
-            fontsize=28,
+            fontsize=40,
             fontweight="bold",
             ha="left",
             va="top",
@@ -218,26 +218,28 @@ def create_location_graphs(df):
             loc="upper right",
             bbox_to_anchor=(0.97, 0.965),
             frameon=True,
-            fontsize=19,
+            fontsize=30,
             framealpha=0.95,
-            borderpad=1.2,
-            labelspacing=1.0,
-            handlelength=2.8,
+            borderpad=1.3,
+            labelspacing=1.1,
+            handlelength=3.0,
+            handletextpad=1.0,
             edgecolor="#cccccc",
         )
 
+        # Label sumbu X dan Y.
         ax.set_xlabel(
             "Waktu",
-            fontsize=23,
+            fontsize=36,
             fontweight="bold",
-            labelpad=15,
+            labelpad=20,
         )
 
         ax.set_ylabel(
             "Konsentrasi NO₂ (µg/m³)",
-            fontsize=23,
+            fontsize=36,
             fontweight="bold",
-            labelpad=15,
+            labelpad=22,
         )
 
         # Tampilkan tanggal dan jam agar rentang tujuh hari terbaca.
@@ -264,25 +266,25 @@ def create_location_graphs(df):
         # Angka pada sumbu X dan Y
         ax.tick_params(
             axis="both",
-            labelsize=20,
-            width=1.8,
-            length=8,
-            pad=10,
+            labelsize=30,
+            width=2.2,
+            length=11,
+            pad=14,
         )
 
         # Tanggal dan jam
         ax.tick_params(
             axis="x",
             labelrotation=0,
-            labelsize=17,
-            pad=10,
+            labelsize=26,
+            pad=14,
         )
 
         ax.margins(x=0.005)
 
         # Sisakan ruang untuk judul dan legend
         fig.tight_layout(
-            rect=[0.04, 0.04, 0.98, 0.78]
+            rect=[0.055, 0.07, 0.98, 0.72]
         )
 
         output_file = (
@@ -293,7 +295,7 @@ def create_location_graphs(df):
             output_file,
             dpi=300,
             bbox_inches="tight",
-            pad_inches=0.4,
+            pad_inches=0.5,
         )
 
         plt.close(fig)

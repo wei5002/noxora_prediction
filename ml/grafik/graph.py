@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import numpy as np
@@ -147,7 +146,7 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
         0.045,
         0.96,
         title,
-        fontsize=27,
+        fontsize=36,
         fontweight="bold",
         ha="left",
         va="top",
@@ -162,7 +161,7 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
         loc="upper right",
         bbox_to_anchor=(0.97, 0.965),
         frameon=True,
-        fontsize=19,
+        fontsize=26,
         framealpha=0.95,
         borderpad=1.2,
         labelspacing=1.0,
@@ -173,7 +172,7 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
     # Label sumbu X
     ax.set_xlabel(
         "Waktu pengamatan",
-        fontsize=32,
+        fontsize=38,
         fontweight="bold",
         labelpad=18,
     )
@@ -181,7 +180,7 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
     # Label sumbu Y
     ax.set_ylabel(
         "Konsentrasi NO₂",
-        fontsize=32,
+        fontsize=38,
         fontweight="bold",
         labelpad=18,
     )
@@ -197,7 +196,7 @@ def draw_three_lines(ax, data, title, date_format="%d %b"):
     # Angka pada sumbu X dan Y
     ax.tick_params(
         axis="both",
-        labelsize=30,
+        labelsize=35,
         width=2,
         length=10,
         pad=12,
@@ -279,7 +278,7 @@ def save_per_location_graphs(data):
         # Ukuran tulisan tanggal dan jam pada grafik detail
         ax.tick_params(
             axis="x",
-            labelsize=30,
+            labelsize=35,
             pad=12,
         )
 
@@ -327,7 +326,7 @@ def save_overview_graph(data, location_ids):
 
     fig.suptitle(
         "Ringkasan Perbandingan Aktual, SVR, dan XGBoost",
-        fontsize=15,
+        fontsize=22,
         fontweight="bold",
     )
     fig.tight_layout(rect=[0, 0, 1, 0.98])
