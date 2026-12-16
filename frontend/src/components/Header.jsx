@@ -15,7 +15,7 @@ export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLogoutPopup, setShowLogoutPopup] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState(null);
-  const [showInstallButton, setShowInstallButton] = useState(false);
+  const [showInstallButton, setShowInstallButton] = useState(true);
 
   // CHECK LOGIN STATUS
   useEffect(() => {
@@ -63,40 +63,25 @@ export default function Header() {
 
   // PWA INSTALL
   useEffect(() => {
-  const handleBeforeInstallPrompt = (event) => {
-    event.preventDefault();
+    const handleBeforeInstallPrompt = (event) => {
+      event.preventDefault();
 
-    setDeferredPrompt(event);
-    setShowInstallButton(true);
-  };
+      setDeferredPrompt(event);
+      setShowInstallButton(true);
+    };
 
-  const handleAppInstalled = () => {
-    setShowInstallButton(false);
-    setDeferredPrompt(null);
-  };
-
-  window.addEventListener(
-    "beforeinstallprompt",
-    handleBeforeInstallPrompt
-  );
-
-  window.addEventListener(
-    "appinstalled",
-    handleAppInstalled
-  );
-
-  return () => {
-    window.removeEventListener(
+    window.addEventListener(
       "beforeinstallprompt",
-      handleBeforeInstallPrompt
+      handleBeforeInstallPrompt,
     );
 
-    window.removeEventListener(
-      "appinstalled",
-      handleAppInstalled
-    );
-  };
-}, []);
+    return () => {
+      window.removeEventListener(
+        "beforeinstallprompt",
+        handleBeforeInstallPrompt,
+      );
+    };
+  }, []);
 
   // FORMAT DATE
   const formattedDateTime = now
@@ -134,24 +119,21 @@ export default function Header() {
   };
 
   // INSTALL PWA
-const handleInstallApp = async () => {
-  if (!deferredPrompt) {
-    alert(
-      "Unable to install the application. Please use the Install App option in your browser."
-    );
-    return;
-  }
+  const handleInstallApp = async () => {
+    if (!deferredPrompt) {
+      return;
+    }
 
-  deferredPrompt.prompt();
+    deferredPrompt.prompt();
 
-  const { outcome } = await deferredPrompt.userChoice;
+    const { outcome } = await deferredPrompt.userChoice;
 
-  if (outcome === "accepted") {
-    setShowInstallButton(false);
-  }
+    if (outcome === "accepted") {
+      setShowInstallButton(false);
+    }
 
-  setDeferredPrompt(null);
-};
+    setDeferredPrompt(null);
+  };
 
   return (
     <Flex
